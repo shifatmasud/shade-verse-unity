@@ -1,0 +1,45 @@
+# Unity generated folders — never commit
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+MemoryCaptures/
+Recordings/
+
+# Unity generated files
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Crash / build output
+sysinfo.txt
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Secrets — license and credentials must never be committed
+*.ulf
+*.alf
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+.vs/
+.vscode/
+.idea/
