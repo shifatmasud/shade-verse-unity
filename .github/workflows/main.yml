@@ -14,23 +14,21 @@ jobs:
           set -euo pipefail
           echo "Archive contents:"
           unzip -l shade-verse-unity.zip
-          if unzip -Z1 shade-verse-unity.zip | grep -Eq '(^|/)\.\.(/|$)'; then
-            echo "Unsafe path in archive"
-            exit 1
-          fi
           mkdir -p /tmp/extracted
           unzip -q -o shade-verse-unity.zip -d /tmp/extracted
-          rm -rf /tmp/extracted/__MACOSX /tmp/extracted/.git /tmp/extracted/*/.git
+          rm -rf /tmp/extracted/__MACOSX /tmp/extracted/.git
           find /tmp/extracted -name .DS_Store -delete
-          shopt -s dotglob nullglob
-          entries=(/tmp/extracted/*)
-          if [ "${#entries[@]}" -eq 1 ] && [ -d "${entries[0]}" ]; then
-            echo "Flattening single top-level folder: ${entries[0]}"
-            cp -a "${entries[0]}/." .
-          else
-            cp -a /tmp/extracted/. .
-          fi
-          rm -f shade-verse-unity.zip
+          cp -a /tmp/extracted/. .
+          echo "===BEGIN unity-webgl.yml==="
+          cat .github/workflows/unity-webgl.yml || true
+          echo "===END unity-webgl.yml==="
+          echo "===BEGIN README.md==="
+          cat README.md || true
+          echo "===END README.md==="
+          echo "===BEGIN ProjectVersion.txt==="
+          cat ProjectSettings/ProjectVersion.txt || true
+          echo "===END ProjectVersion.txt==="
+          rm -f .github/workflows/unity-webgl.yml shade-verse-unity.zip
           echo "Extracted files:"
           find . -path ./.git -prune -o -type f -print | sort
           git config user.name "github-actions[bot]"
