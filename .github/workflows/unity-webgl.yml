@@ -1,0 +1,21 @@
+name: Unity WebGL (Shade Verse)
+# Manual only until UNITY_* secrets exist — avoids a red failed run on first push.
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: Library, key: Library-WebGL }
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: .
+          unityVersion: 6000.0.23f1
+          targetPlatform: WebGL
+      - uses: actions/upload-artifact@v4
+        with: { name: ShadeVerse-WebGL, path: build/WebGL }
